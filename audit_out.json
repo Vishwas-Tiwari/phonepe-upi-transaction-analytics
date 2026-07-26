@@ -1,0 +1,249 @@
+{
+  "upi_transaction_insights_dataset.csv": {
+    "Number of Rows": 500,
+    "Number of Columns": 8,
+    "Column Names": [
+      "transaction_id",
+      "date",
+      "time",
+      "amount",
+      "merchant_category",
+      "payment_mode",
+      "location_type",
+      "is_successful"
+    ],
+    "Data Types": {
+      "transaction_id": "object",
+      "date": "object",
+      "time": "object",
+      "amount": "float64",
+      "merchant_category": "object",
+      "payment_mode": "object",
+      "location_type": "object",
+      "is_successful": "object"
+    },
+    "Duplicate Rows": 0,
+    "Columns": {
+      "transaction_id": {
+        "Unique Values": 500,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "TXN100000",
+        "Outliers": null
+      },
+      "date": {
+        "Unique Values": 265,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "2024-09-13",
+        "Outliers": null
+      },
+      "time": {
+        "Unique Values": 422,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "22:02",
+        "Outliers": null
+      },
+      "amount": {
+        "Unique Values": 500,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "1399.65",
+        "Outliers": 0
+      },
+      "merchant_category": {
+        "Unique Values": 10,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Fuel",
+        "Outliers": null
+      },
+      "payment_mode": {
+        "Unique Values": 4,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "QR",
+        "Outliers": null
+      },
+      "location_type": {
+        "Unique Values": 3,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Rural",
+        "Outliers": null
+      },
+      "is_successful": {
+        "Unique Values": 2,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "No",
+        "Outliers": null
+      }
+    }
+  },
+  "upi_transactions_2024.csv": {
+    "Number of Rows": 250000,
+    "Number of Columns": 17,
+    "Column Names": [
+      "transaction id",
+      "timestamp",
+      "transaction type",
+      "merchant_category",
+      "amount (INR)",
+      "transaction_status",
+      "sender_age_group",
+      "receiver_age_group",
+      "sender_state",
+      "sender_bank",
+      "receiver_bank",
+      "device_type",
+      "network_type",
+      "fraud_flag",
+      "hour_of_day",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "Data Types": {
+      "transaction id": "object",
+      "timestamp": "object",
+      "transaction type": "object",
+      "merchant_category": "object",
+      "amount (INR)": "int64",
+      "transaction_status": "object",
+      "sender_age_group": "object",
+      "receiver_age_group": "object",
+      "sender_state": "object",
+      "sender_bank": "object",
+      "receiver_bank": "object",
+      "device_type": "object",
+      "network_type": "object",
+      "fraud_flag": "int64",
+      "hour_of_day": "int64",
+      "day_of_week": "object",
+      "is_weekend": "int64"
+    },
+    "Duplicate Rows": 0,
+    "Columns": {
+      "transaction id": {
+        "Unique Values": 250000,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "TXN0000000001",
+        "Outliers": null
+      },
+      "timestamp": {
+        "Unique Values": 248610,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "2024-10-08 15:17:28",
+        "Outliers": null
+      },
+      "transaction type": {
+        "Unique Values": 4,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "P2P",
+        "Outliers": null
+      },
+      "merchant_category": {
+        "Unique Values": 10,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Entertainment",
+        "Outliers": null
+      },
+      "amount (INR)": {
+        "Unique Values": 10355,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "868",
+        "Outliers": 21171
+      },
+      "transaction_status": {
+        "Unique Values": 2,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "SUCCESS",
+        "Outliers": null
+      },
+      "sender_age_group": {
+        "Unique Values": 5,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "26-35",
+        "Outliers": null
+      },
+      "receiver_age_group": {
+        "Unique Values": 5,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "18-25",
+        "Outliers": null
+      },
+      "sender_state": {
+        "Unique Values": 10,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Delhi",
+        "Outliers": null
+      },
+      "sender_bank": {
+        "Unique Values": 8,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Axis",
+        "Outliers": null
+      },
+      "receiver_bank": {
+        "Unique Values": 8,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "SBI",
+        "Outliers": null
+      },
+      "device_type": {
+        "Unique Values": 3,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Android",
+        "Outliers": null
+      },
+      "network_type": {
+        "Unique Values": 4,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "4G",
+        "Outliers": null
+      },
+      "fraud_flag": {
+        "Unique Values": 2,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "0",
+        "Outliers": 480
+      },
+      "hour_of_day": {
+        "Unique Values": 24,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "15",
+        "Outliers": 0
+      },
+      "day_of_week": {
+        "Unique Values": 7,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "Tuesday",
+        "Outliers": null
+      },
+      "is_weekend": {
+        "Unique Values": 2,
+        "Missing Values": 0,
+        "Null Percentage": 0.0,
+        "Example Value": "0",
+        "Outliers": 0
+      }
+    }
+  }
+}
