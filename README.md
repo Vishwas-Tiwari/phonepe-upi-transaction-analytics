@@ -9,6 +9,9 @@ An enterprise-grade, end-to-end data analytics project simulating an internal Ph
 
 This project encompasses data auditing, cleaning, feature engineering, SQL database modeling (Star Schema), and an interactive Streamlit frontend to answer critical business questions regarding UPI transaction failures, revenue growth, and customer demographics.
 
+## 🌐 Live Demo
+Open the deployed dashboard at: https://vishwas-tiwari-phonepe-upi-transaction-anal-streamlitapp-ibbcxi.streamlit.app/
+
 ---
 
 ## 🎯 Project Goals
