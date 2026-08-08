@@ -37,30 +37,18 @@ st.markdown("""
         display: block;
         padding: 20px;
     }
+    /* Hide the default 'App' page from the sidebar list */
+    [data-testid="stSidebarNav"] ul li:first-child {
+        display: none;
+    }
 </style>
 """, unsafe_allow_html=True)
 
 # The Streamlit multi-page app natively uses the `pages/` directory.
-# This page acts as the default landing page.
-st.title("💸 PhonePe Business Intelligence Portal")
-st.markdown("""
-Welcome to the internal analytics dashboard. Use the sidebar to navigate through the modules:
-
-1. **Executive Dashboard**: Top-level KPIs and business summaries.
-2. **Transaction Analytics**: Deep dive into volumes and trends.
-3. **Failure Analytics**: Root cause analysis for transaction drops.
-4. **Business Growth**: Regional and merchant growth vectors.
-5. **Customer Demographics**: Age and behavior metrics.
-6. **Predictive Analytics**: Machine Learning risk flags.
-7. **Insights**: Automated actionable business recommendations.
-
-*Please select a page from the sidebar to begin.*
-""")
-
-from services.data_service import load_transactions_data
-df = load_transactions_data()
-
-if not df.empty:
-    st.success("Data Warehouse Connection Simulated Successfully. Data Loaded.")
-else:
-    st.error("Failed to load Data Warehouse.")
+# Since we have a '01_Home.py' page, we don't need 'App' to show anything.
+# We will automatically route the user to the Home page.
+try:
+    st.switch_page("pages/01_Home.py")
+except Exception:
+    st.title("💸 PhonePe Business Intelligence Portal")
+    st.info("Please select 'Home' from the sidebar to begin.")

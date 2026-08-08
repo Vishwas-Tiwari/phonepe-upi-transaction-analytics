@@ -20,7 +20,8 @@ def load_transactions_data():
     Loads and caches the primary transactions fact table.
     In a real production environment, this would execute a SQL query against MySQL.
     """
-    file_path = 'data/processed/cleaned_upi_transactions_2024.csv'
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    file_path = os.path.join(base_dir, 'data', 'processed', 'cleaned_upi_transactions_2024.csv')
     try:
         if not os.path.exists(file_path):
             st.error(f"Data file not found: {file_path}. Please run Module 2.")
@@ -44,7 +45,8 @@ def load_insights_data():
     """
     Loads and caches the secondary insights fact table.
     """
-    file_path = 'data/processed/cleaned_upi_insights.csv'
+    base_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    file_path = os.path.join(base_dir, 'data', 'processed', 'cleaned_upi_insights.csv')
     try:
         if not os.path.exists(file_path):
             st.warning(f"Data file not found: {file_path}")
