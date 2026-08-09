@@ -34,8 +34,21 @@ with tab1:
 
 with tab2:
     st.subheader("Merchant Category Analysis")
-    merch = filtered_df.groupby('merchant_category')['amount_inr'].sum().reset_index().sort_values(by='amount_inr', ascending=False)
-    fig2 = px.treemap(merch, path=['merchant_category'], values='amount_inr', title="Revenue by Merchant Category")
+    # Group by merchant category and calculate both total revenue and total transaction count
+    merch = filtered_df.groupby('merchant_category').agg(
+        amount_inr=('amount_inr', 'sum'),
+        tx_count=('merchant_category', 'size')
+    ).reset_index().sort_values(by='amount_inr', ascending=False)
+    
+    fig2 = px.treemap(
+        merch, 
+        path=['merchant_category'], 
+        values='amount_inr', 
+        custom_data=['tx_count'],
+        title="Revenue by Merchant Category"
+    )
+    # Format the text to show Category, Revenue, and Transaction Count
+    fig2.update_traces(texttemplate="<b>%{label}</b><br>₹%{value:,.0f}<br>Count: %{customdata[0]:,.0f}")
     st.plotly_chart(fig2, use_container_width=True)
 
 with tab3:

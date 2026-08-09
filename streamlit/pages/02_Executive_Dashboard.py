@@ -30,6 +30,15 @@ if filtered_df.empty:
     st.warning("No transactions match the selected filters.")
     st.stop()
 
+# Helper for formatting large numbers
+def format_short_number(num):
+    if num >= 1_000_000:
+        return f"{num / 1_000_000:.1f}M+"
+    elif num >= 1_000:
+        return f"{num / 1_000:.1f}K+"
+    else:
+        return f"{num:.0f}"
+
 # KPIs
 total_tx = len(filtered_df)
 total_amount = filtered_df['amount_inr'].sum()
@@ -39,13 +48,13 @@ success_rate = 100 - failure_rate
 
 col1, col2, col3, col4 = st.columns(4)
 with col1:
-    render_metric("Total Transactions", f"{total_tx:,.0f}")
+    render_metric("Total Transactions", format_short_number(total_tx), delta=f"Exact: {total_tx:,.0f}")
 with col2:
-    render_metric("Total Volume", f"{total_amount:,.0f}", prefix="₹")
+    render_metric("Total Volume", format_short_number(total_amount), prefix="₹", delta=f"Exact: ₹{total_amount:,.0f}")
 with col3:
-    render_metric("Avg Transaction Value (ATV)", f"{atv:,.2f}", prefix="₹")
+    render_metric("Avg Transaction Value (ATV)", format_short_number(atv), prefix="₹", delta=f"Exact: ₹{atv:,.2f}")
 with col4:
-    render_metric("Failure Rate", f"{failure_rate:.1f}", suffix="%")
+    render_metric("Failure Rate", f"{failure_rate:.1f}", suffix="%", delta=f"Exact: {failure_rate:.3f}%")
 
 st.markdown("---")
 
